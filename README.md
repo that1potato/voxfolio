@@ -1,5 +1,7 @@
 # voxfolio
 
+Make your personal site a small 3D island that people can explore. You paint it in a visual editor, so no 3D modelling is needed.
+
 Welcome to voxfolio~
 
 This is the framework behind [my personal portfolio](https://brian-pz.vercel.app), and I've decided to open-source it.
@@ -17,7 +19,7 @@ My portfolio runs on voxfolio: **[brian-pz.vercel.app](https://brian-pz.vercel.a
 | ![A sakura voxel island with a pink voxel name, icon buttons and a glowing counter](docs/screenshots/portfolio-home.jpg) | ![The same island at night, in a moonlit blue palette](docs/screenshots/portfolio-night.jpg) |
 | The home island: voxel title, icon buttons, a Nixie counter, and generated surroundings | Same island, one click on the light/dark switch |
 | ![A dusk gallery of voxel sculptures with a hover card over one of them](docs/screenshots/portfolio-gallery.jpg) | ![A project article open in a frosted-glass panel above the island](docs/screenshots/portfolio-article.jpg) |
-| A second terrain with its own dusk mood, plus a hover card | A project opened in the frosted-glass reading panel |
+| A second island with its own dusk mood, plus a hover card | A project opened in the frosted-glass reading panel |
 
 ### What you start with
 
@@ -25,10 +27,10 @@ Clone this repo and you get a demo island where every button is named after the 
 
 ![The voxfolio demo island: title, image, counter, animated GIF and five labelled buttons](docs/screenshots/demo-island.jpg)
 
-- **ARTICLE PANEL** opens a panel section, a single MDX file (`content/article.mdx`). On a personal site, this is your "About me".
+- **ARTICLE PANEL** opens a panel section, a single Markdown (MDX) file (`content/article.mdx`). On a personal site, this is your "About me".
 - **LIST PANEL** opens a list section, a folder of MDX files grouped into cards (`content/list/`). On a personal site, these are your projects or posts.
 - **HOVER ME** shows a hover card for one list item, and clicking it opens that item directly.
-- **NEXT ISLAND** swaps the whole scene to a second terrain, `dusk`, in place.
+- **NEXT ISLAND** swaps the whole scene to a second island, `dusk`, in place.
 - **EXTERNAL LINK** opens a URL in a new tab. It and NEXT ISLAND also show icon images on buttons.
 - **IMAGE**, **ANIMATED GIF** and **COUNTER** are standalone elements, and the pink tree in the corner is blocks built upward in the 3D editor.
 
@@ -36,6 +38,24 @@ Clone this repo and you get a demo island where every button is named after the 
 | --- | --- |
 | ![The dusk demo island: slate ground, lantern pillars and an upright DUSK title](docs/screenshots/demo-dusk.jpg) | ![The map editor: block types, ground painter, 3D preview and element list](docs/screenshots/editor.jpg) |
 | The `dusk` island: an atmosphere preset, an upright title, lantern pillars built from blocks, and generated surroundings | The map editor at `/editor` |
+
+## Make your own in 10 minutes (no terminal)
+
+You need a GitHub account and a free Vercel account.
+
+1. Click **Deploy with Vercel**. Vercel copies voxfolio into a new repo on your GitHub and puts the demo online.
+
+   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthat1potato%2Fvoxfolio&project-name=voxfolio&repository-name=voxfolio)
+
+2. Turn on the editor for your copy. In your Vercel project, open **Settings → Environment Variables**, add `NEXT_PUBLIC_ENABLE_EDITOR` with the value `1`, then redeploy (**Deployments → ⋯ → Redeploy**). Your site now shows an **Open editor** button.
+3. Paint your island. Your changes stay in the browser until you export them, and reloading the page throws them away.
+4. Click **Export Current** to download your island (`home.json`). If you added or changed block types, also click **Export Block Types** (bottom of the Block Types panel) to download `block-types.json`.
+5. Upload the files on GitHub. In your repo, open `data/`, choose **Add file → Upload files**, drop in `block-types.json` if you have one, and commit. Then do the same with `home.json` in `data/terrains/`. Vercel redeploys in about a minute.
+6. Change your name and text on GitHub too: open `site.config.ts` or a file in `content/` and click the pencil icon (see [Make it yours](#make-it-yours)).
+
+When you're done, you can delete the environment variable so `/editor` stays off your live site. For bigger changes, like adding islands or generating surroundings, run voxfolio on your computer (see [Quick start](#quick-start)).
+
+**Won't every site look the same?** No. Every island is painted by hand, block by block.
 
 ## Features
 
@@ -61,9 +81,9 @@ npm run dev
 ```
 
 - http://localhost:3000 is the site.
-- http://localhost:3000/editor is the map editor.
+- http://localhost:3000/editor is the map editor. The site also shows an **Open editor** button while you develop.
 
-Or deploy your own copy straight away:
+Or deploy your own copy straight away (see [Make your own in 10 minutes](#make-your-own-in-10-minutes-no-terminal) for what to do next):
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fthat1potato%2Fvoxfolio&project-name=voxfolio&repository-name=voxfolio)
 
@@ -79,6 +99,7 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`
 export const site = {
   name: "Voxfolio",        // page <title> and PWA manifest name
   description: "…",        // meta description and manifest description
+  credit: true,            // small "made with voxfolio" link in the corner; false hides it
 };
 
 export const sections: Section[] = [
@@ -168,6 +189,7 @@ Edits stay in your browser until you click **Save Changes** (or press Ctrl/Cmd+S
   - When ON, buttons act the way they do on the live site: terrain switches and links work. Content-section buttons do nothing here, because the reading overlay only exists on the home page.
 - **Gen Surroundings** generates surroundings for the current terrain (see [Generated surroundings](#generated-surroundings)).
 - **Export Current** and **Import Current** move one terrain's JSON in and out of the editor, for example to or from other tools. An imported file must have the same `id` as the current terrain.
+- **Export Block Types** (bottom of the Block Types panel) downloads `block-types.json` with every block type, including unsaved changes. A terrain that uses a block type missing from `data/block-types.json` fails to build, so upload both files together.
 
 **Ground painter**
 
@@ -379,7 +401,7 @@ Limitations:
 
 `/editor` returns 404 in production builds. To serve it anyway, set `NEXT_PUBLIC_ENABLE_EDITOR=1` before you run `npm run build`; the value is baked in at build time. See `.env.local.example`.
 
-Even then, every write (saving, generating surroundings, uploading images, deleting a saved terrain) only works under `npm run dev`. The API routes refuse writes in production and the matching buttons are disabled. So a production editor is only good for looking around, making edits that stay in the browser, and **Export Current**.
+Even then, every write (saving, generating surroundings, uploading images, deleting a saved terrain) only works under `npm run dev`. The API routes refuse writes in production and the matching buttons are disabled. So a production editor is only good for looking around, making edits that stay in the browser, and exporting them (**Export Current** and **Export Block Types**). The editor shows a short notice saying so, and the home screen shows an **Open editor** button. [Make your own in 10 minutes](#make-your-own-in-10-minutes-no-terminal) explains how to publish the exported files without a terminal.
 
 ## Deploy
 
@@ -388,6 +410,8 @@ voxfolio is a standard Next.js 15 app with no required environment variables or 
 - Deploy it to Vercel (import the repository and keep the defaults), or to any Node host with `npm run build && npm start`.
 - The island and content are files. The server reads `data/` and `content/` when it renders pages, and nothing is written in production. To publish a change, edit locally with `npm run dev`, commit, and redeploy.
 - If you enable the production editor on a serverless host, check that `data/` is included in the deployment, because `/editor` reads it on every request.
+- Analytics are off by default. To count visits with Vercel Web Analytics, set `NEXT_PUBLIC_VERCEL_ANALYTICS=1` and turn on Web Analytics in your Vercel project's Analytics tab.
+- The small "made with voxfolio" link in the corner is on by default. Set `credit: false` in `site.config.ts` to hide it.
 
 ## Project structure
 

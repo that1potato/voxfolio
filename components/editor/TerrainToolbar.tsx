@@ -2,16 +2,22 @@
 
 import { useEffect, useState } from "react";
 import {
+  areBlockTypesUnsaved,
   getTerrainEditorStatus,
   hasUnsavedChanges,
   useEditorStore,
 } from "@/lib/editor-store";
+import { downloadJson } from "@/lib/editor/download-json";
 import {
   TERRAIN_ID_PATTERN,
   validateTerrain,
   validateTerrainId,
 } from "@/lib/terrains";
 import { atmospheres, getAtmosphere } from "@/atmosphere.config";
+
+/** README walkthrough for publishing edits made in a production editor. */
+const MAKE_YOUR_OWN_URL =
+  "https://github.com/that1potato/voxfolio#make-your-own-in-10-minutes-no-terminal";
 
 export function TerrainToolbar() {
   const doc = useEditorStore((state) => state.doc);
@@ -28,6 +34,7 @@ export function TerrainToolbar() {
   const testMode = useEditorStore((state) => state.testMode);
   const setTestMode = useEditorStore((state) => state.setTestMode);
   const hasUnsaved = useEditorStore(hasUnsavedChanges);
+  const blockTypesUnsaved = useEditorStore(areBlockTypesUnsaved);
   const saving = useEditorStore((state) => state.saving);
   const activeError = useEditorStore((state) => state.saveError);
   const terrainStatus = useEditorStore((state) =>
@@ -76,16 +83,10 @@ export function TerrainToolbar() {
 
   const handleExport = () => {
     if (!activeTerrain) return;
-    const blob = new Blob([`${JSON.stringify(activeTerrain, null, 2)}\n`], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `${activeTerrain.id}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+    downloadJson(`${activeTerrain.id}.json`, activeTerrain);
   };
+
+  const handleExportBlockTypes = () => downloadJson("block-types.json", blockTypes);
 
   const loadImport = (raw: string) => {
     try {
@@ -170,7 +171,9 @@ export function TerrainToolbar() {
 
   return (
     <header className="relative border-b border-cream/20 bg-brown px-4 py-2">
-      <div className="flex items-center gap-3">
+      {/* Wraps instead of overflowing, so Export/Import stay on screen on
+          laptop-width windows. */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <span className="font-block text-sm uppercase tracking-widest text-cream">
           Map Editor
         </span>
@@ -248,7 +251,7 @@ export function TerrainToolbar() {
           </select>
         </label>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <button
             onClick={() => setTestMode(!testMode)}
             className={`px-3 py-1 font-block text-xs uppercase ${
@@ -313,6 +316,39 @@ export function TerrainToolbar() {
         </div>
       </div>
 
+      {!diskWritesEnabled && (
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border border-cream/15 bg-charcoal/60 px-3 py-1.5 text-[11px] text-cream/75">
+          <span>
+            Changes here stay in this browser and are lost on reload. To publish them, click{" "}
+            <strong className="font-semibold text-cream">Export Current</strong> and upload the
+            file to <code>data/terrains/</code> in your repo.
+          </span>
+          <a
+            href={MAKE_YOUR_OWN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-cream/40 underline-offset-2 hover:text-cream"
+          >
+            Step by step
+          </a>
+        </div>
+      )}
+
+      {!diskWritesEnabled && blockTypesUnsaved && (
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 border border-yellow-300/40 bg-yellow-950/40 px-3 py-1.5 text-[11px] text-yellow-100">
+          <span>
+            You changed block types. Also upload <code>block-types.json</code> to{" "}
+            <code>data/</code>, before the island file, or your deploy will fail.
+          </span>
+          <button
+            onClick={handleExportBlockTypes}
+            className="border border-yellow-200/40 px-2 py-0.5 font-block text-[10px] uppercase hover:bg-yellow-200/10"
+          >
+            Export Block Types
+          </button>
+        </div>
+      )}
+
       {activeError && (
         <div className="mt-2 border border-red-400/50 bg-red-950/50 px-3 py-2 text-xs text-red-100">
           {activeError}
@@ -320,7 +356,7 @@ export function TerrainToolbar() {
       )}
 
       {importOpen && (
-        <div className="absolute right-4 top-12 z-50 w-96 rounded border border-cream/30 bg-charcoal p-3 shadow-lg">
+        <div className="absolute right-4 top-full z-50 mt-1 w-96 rounded border border-cream/30 bg-charcoal p-3 shadow-lg">
           <input
             type="file"
             accept="application/json,.json"

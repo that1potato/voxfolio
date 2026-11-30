@@ -1,6 +1,7 @@
 "use client";
 
 import { useEditorStore } from "@/lib/editor-store";
+import { downloadJson } from "@/lib/editor/download-json";
 import { validateBlockTypeId } from "@/lib/terrains";
 import { resolveThemeColor } from "@/lib/theme-colors";
 import type { SiteThemeMode } from "@/theme.config";
@@ -32,19 +33,25 @@ export function BlockTypePanel({ themeMode }: { themeMode: SiteThemeMode }) {
   const canDelete = blockTypes.blockTypes.length > 1 && !isDefault && !used;
 
   const handleAdd = () => {
-    const id = window.prompt("New block type id (lowercase letters, numbers, hyphens):");
-    if (!id) return;
+    const label = window.prompt("Name for the new block type (for example, Moss):")?.trim();
+    if (!label) return;
+    // Derive the id from the name ("Deep Sea" → "deep-sea"), numbered if taken.
+    const base =
+      label
+        .toLowerCase()
+        .normalize("NFKD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "block";
+    const taken = new Set(blockTypes.blockTypes.map((blockType) => blockType.id));
+    let id = base;
+    for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
     try {
       validateBlockTypeId(id);
     } catch (error) {
       window.alert(error instanceof Error ? error.message : "invalid block type id");
       return;
     }
-    if (blockTypes.blockTypes.some((blockType) => blockType.id === id)) {
-      window.alert(`Block type "${id}" already exists.`);
-      return;
-    }
-    const label = window.prompt("Label:", id.toUpperCase())?.trim() || id.toUpperCase();
     addBlockType({
       id,
       label,
@@ -180,6 +187,14 @@ export function BlockTypePanel({ themeMode }: { themeMode: SiteThemeMode }) {
           </button>
         </div>
       </div>
+
+      <button
+        onClick={() => downloadJson("block-types.json", blockTypes)}
+        title="Download block-types.json (every block type, including unsaved changes) for data/ in your repo"
+        className="w-full border border-cream/30 bg-charcoal px-2 py-1 font-block text-[10px] uppercase text-cream hover:bg-cream/10"
+      >
+        Export Block Types
+      </button>
     </div>
   );
 }

@@ -29,6 +29,8 @@ export interface Section {
 export const site = {
   name: "Voxfolio",
   description: "A 3D voxel island site, built with voxfolio.",
+  /** Show the small "made with voxfolio" link in the corner. Set to false to hide it. */
+  credit: true,
 };
 
 export const sections: Section[] = [

@@ -525,9 +525,11 @@ html[data-site-theme="dark"] .theme-switcher {
 /* ---------------------------------------------------------------------------
    "View in your space" XR pill — same frosted-glass language as the theme
    switcher, laid out horizontally. Only rendered when the device reports
-   immersive-session support (see EnterXRButton).
+   immersive-session support (see EnterXRButton). `.glass-pill` reuses the same
+   look for the home screen's links (EditorLink, CreditLink).
    --------------------------------------------------------------------------- */
-.xr-pill {
+.xr-pill,
+.glass-pill {
   --c-glass:            #bbbbbc;
   --c-light:            #fff;
   --c-dark:             #000;
@@ -570,18 +572,21 @@ html[data-site-theme="dark"] .theme-switcher {
     transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html[data-site-theme="dark"] .xr-pill {
+html[data-site-theme="dark"] .xr-pill,
+html[data-site-theme="dark"] .glass-pill {
   --c-content:          #e1e1e1;
   --c-action:           #03d5ff;
   --glass-reflex-light: 0.3;
   --glass-reflex-dark:  2;
 }
 
-.xr-pill:hover {
+.xr-pill:hover,
+.glass-pill:hover {
   color: var(--c-action);
 }
 
-.xr-pill__icon {
+.xr-pill__icon,
+.glass-pill__icon {
   display: block;
   width: 18px;
   height: 18px;
@@ -590,23 +595,43 @@ html[data-site-theme="dark"] .xr-pill {
   transition: scale 200ms cubic-bezier(0.5, 0, 0, 1);
 }
 
-.xr-pill:hover .xr-pill__icon {
+.xr-pill:hover .xr-pill__icon,
+.glass-pill:hover .glass-pill__icon {
   scale: 1.12;
 }
 
-.xr-pill__label {
+.xr-pill__label,
+.glass-pill__label {
   white-space: nowrap;
 }
 
 /* Hidden state (overlay open) — fade + slide out, like the theme switcher. */
-.xr-pill--hidden {
+.xr-pill--hidden,
+.glass-pill--hidden {
   opacity: 0;
   transform: translate3d(0, 12px, 0) scale(0.985);
   pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xr-pill--hidden {
+  .xr-pill--hidden,
+  .glass-pill--hidden {
     transform: none;
   }
+}
+
+.glass-pill {
+  text-decoration: none;
+}
+
+/* Smaller variant for the corner credit. */
+.glass-pill--small {
+  gap: 6px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.glass-pill--small .glass-pill__icon {
+  width: 14px;
+  height: 14px;
 }

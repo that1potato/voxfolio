@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { VoxelMap } from "@/components/map/VoxelMap";
 import { ThemeSwitcher } from "./ThemeSwitcher";
+import { EditorLink } from "./EditorLink";
+import { CreditLink } from "./CreditLink";
 import { SectionOverlay } from "./SectionOverlay";
 import { TerrainProvider } from "@/lib/terrain-context";
 import { sections } from "@/site.config";
@@ -202,6 +204,11 @@ export function MenuShell({ mapData, overlays, hoverCards }: Props) {
           onThemePreferenceChange={setThemePreference}
           hidden={overlayOpen}
         />
+        <EditorLink hidden={overlayOpen} />
+      </div>
+
+      <div className="fixed bottom-6 right-6 z-30 md:bottom-10 md:right-10">
+        <CreditLink hidden={overlayOpen || inXR} />
       </div>
 
       {/* DOM reading surface for the flat/desktop view. In an immersive session

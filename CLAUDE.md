@@ -6,7 +6,7 @@ voxfolio is an open-source template that turns a personal site's homepage into a
 ## Where edits land
 
 - **`site.config.ts`**
-  - `site`: `{ name, description }`, used only for document metadata and the PWA manifest. The 3D title is a terrain `title` element.
+  - `site`: `{ name, description, credit }`. `name` and `description` are used only for document metadata and the PWA manifest; the 3D title is a terrain `title` element. `credit` (default `true`) shows `CreditLink`, the small "made with voxfolio" corner link.
   - `sections[]`: `{ id, label, kind }`, the MDX content that exists.
   - `palette`: shared UI color tokens. It is imported by `tailwind.config.ts`, `InstancedVoxels`, `Voxel`, `VoxelButton3D` and `lib/map-element-appearance.ts`, and the typography color `"cream"` resolves through it. **Keep this export and its keys.**
 - **`data/block-types.json`**: paintable block types (light and dark color for each) in order, plus `defaultBlockTypeId`.
@@ -16,6 +16,7 @@ voxfolio is an open-source template that turns a personal site's homepage into a
 Other root files tune look and feel:
 - `theme.config.ts`: `defaultPreference` (`"system"` | `"light"` | `"dark"`), what the in-page `ThemeSwitcher` starts on; `"system"` resolves via `lib/use-system-theme.ts` and follows OS changes live. The switcher's pick is session-only. `activeMode` is the resolved fallback: the SSR mode, the no-`matchMedia` mode, and the editor preview's starting mode.
 - `article.config.ts`: reading-surface tokens, turned into `--article-*` CSS variables for `app/article.css`.
+- `.env.local.example`: optional flags, all inlined at build time. `NEXT_PUBLIC_ENABLE_EDITOR=1` serves `/editor` in production, `NEXT_PUBLIC_VERCEL_ANALYTICS=1` mounts `@vercel/analytics` in `app/layout.tsx` (off by default), and `NEXT_PUBLIC_PERF=1` mounts the perf HUD.
 
 The map's own look is set in `components/map/voxel-backdrop.config.ts`, `water.config.ts` and `scene-lighting.config.ts`.
 
@@ -26,11 +27,11 @@ app/                     App Router: / (page.tsx), layout, manifest, icons
   api/editor/            Dev-only write routes: map-data (save), terrains/[id] (delete),
                          generated-surroundings/[id] (generate), assets (image upload)
   dev/xr-panel/          Dev-only desktop preview of the XR reading panel
-  globals.css            Scene shell, CSS sky backdrop (@property sky colors), .theme-switcher, .xr-pill
+  globals.css            Scene shell, CSS sky backdrop (@property sky colors), .theme-switcher, .xr-pill/.glass-pill
   article.css            Reading surface (.article-*) and hover card (.hover-card*) styles
 components/map/          3D scene (production) + look-and-feel configs
 components/editor/       Map editor UI (only loaded on /editor)
-components/menu/         Home shell: MenuShell, SectionOverlay, ThemeSwitcher, EnterXRButton, overlay-types
+components/menu/         Home shell: MenuShell, SectionOverlay, ThemeSwitcher, EnterXRButton, EditorLink, CreditLink, overlay-types
 components/article/      Reading-surface primitives (glass surface, theme scope, masthead, mosaic filter)
 components/mdx/          MDX renderer + <Figure>/<YouTube>/<Video>
 content/                 MDX, one file (panel) or folder (list) per section id
@@ -43,15 +44,16 @@ scripts/generate-msdf-fonts.sh   Rebuilds the MSDF atlases
 
 ## Map editor at `/editor`
 
-The editor isn't linked from the public site. It edits `data/` visually, and its 3D preview is the production `VoxelMap`, so the preview always matches the live look.
+The home screen links to the editor only where it answers: `EditorLink` ("Open editor" pill, top-right stack) renders under `npm run dev` or with `NEXT_PUBLIC_ENABLE_EDITOR=1`, matching the layout gate. The editor edits `data/` visually, and its 3D preview is the production `VoxelMap`, so the preview always matches the live look.
 
 - **Gating** has two layers; keep both:
   1. `app/editor/layout.tsx` returns `notFound()` in production unless `NEXT_PUBLIC_ENABLE_EDITOR=1`. The value is inlined at build time.
   2. Every `app/api/editor/*` handler returns 403 unless `NODE_ENV === "development"`. The client disables the matching buttons with the same check.
 
-  A production editor can therefore only view, edit in memory, and export. The layout also sets noindex metadata.
+  A production editor can therefore only view, edit in memory, and export. The layout also sets noindex metadata. `TerrainToolbar` shows a notice in production (edits stay in the browser; link to the README's "Make your own" walkthrough). When block types are unsaved, it adds a warning with an **Export Block Types** button, because a terrain that references an unknown block type fails `validateTerrain` and breaks the build.
 - **Persistence**: `lib/editor-store.ts` is a session-only Zustand store with saved baselines and dirty tracking (a JSON compare). **Save Changes** (Ctrl/Cmd+S) writes the dirty block types plus the *active* terrain in one transaction with rollback, and appends new terrain ids to the manifest. Switching away from a dirty terrain opens `UnsavedTerrainDialog`.
-- **Import/Export Current**: works on the active terrain only, and an imported file's id must match.
+- **Import/Export Current**: works on the active terrain only, and an imported file's id must match. **Export Block Types** (bottom of `BlockTypePanel`) downloads the whole in-memory `block-types.json`. Both downloads go through `lib/editor/download-json.ts`, which matches the `data/` file format. The toolbar row wraps (`flex-wrap`) so these buttons stay on screen at laptop widths.
+- **New block type**: one prompt for a name; the id is derived from it (slugified, `-2`, `-3`… if taken).
 - **Ground painter** (`TilePainter`): paints, erases, fills or clears the `y = 0` layer. The grid auto-fits the content plus `EDGE_MARGIN` (3 cells).
 - **3D builder** (`EditorPreview` + `Terrain` interaction): adds blocks onto exposed faces or deletes blocks at `y >= 0`. `EditorOrbitCamera` handles right-drag orbit, middle-drag pan and wheel zoom; **Reset View** returns to the production framing (`getDefaultMapCameraFrame`).
 - **Elements**: title, caption, button, image and counter. New elements get ids `t-/c-/b-/i-/n-001…`. `CounterElementFields` edits `digits`, `value` and `endpoint`. The endpoint commits on blur or Enter so half-typed URLs aren't fetched.
