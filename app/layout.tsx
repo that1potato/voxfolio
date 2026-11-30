@@ -97,8 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             overlay, hover cards, theme/XR pills). Mount exactly once. */}
         <ArticleMosaicFilter />
         {children}
-        {/* Opt-in Vercel Web Analytics (NEXT_PUBLIC_VERCEL_ANALYTICS=1, inlined at build time). */}
-        {process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "1" && <Analytics />}
+        <Analytics />
       </body>
     </html>
   );
