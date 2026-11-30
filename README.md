@@ -10,7 +10,7 @@ This is the framework behind [my personal portfolio](https://brian-pz.vercel.app
 
 Full disclosure: although the idea and the system architecture design are mostly done by me, most of the code implementation was by AI.
 
-![voxfolio in action: an island sprouts in, switches to night, swaps to a projects gallery, shows a hover card and opens an article](docs/hero.webp)
+![voxfolio in action: an island sprouts in, switches to night, swaps to a projects gallery, shows a hover card and opens an article](https://raw.githubusercontent.com/that1potato/voxfolio/main/docs/hero.webp)
 
 ## See it in action
 
@@ -18,16 +18,16 @@ My portfolio runs on voxfolio: **[brian-pz.vercel.app](https://brian-pz.vercel.a
 
 | | |
 | --- | --- |
-| ![A sakura voxel island with a pink voxel name, icon buttons and a glowing counter](docs/screenshots/portfolio-home.jpg) | ![The same island at night, in a moonlit blue palette](docs/screenshots/portfolio-night.jpg) |
+| ![A sakura voxel island with a pink voxel name, icon buttons and a glowing counter](https://raw.githubusercontent.com/that1potato/voxfolio/main/docs/screenshots/portfolio-home.jpg) | ![The same island at night, in a moonlit blue palette](https://raw.githubusercontent.com/that1potato/voxfolio/main/docs/screenshots/portfolio-night.jpg) |
 | The home island: voxel title, icon buttons, a Nixie counter, and generated surroundings | Same island, one click on the light/dark switch |
-| ![A dusk gallery of voxel sculptures with a hover card over one of them](docs/screenshots/portfolio-gallery.jpg) | ![A project article open in a frosted-glass panel above the island](docs/screenshots/portfolio-article.jpg) |
+| ![A dusk gallery of voxel sculptures with a hover card over one of them](https://raw.githubusercontent.com/that1potato/voxfolio/main/docs/screenshots/portfolio-gallery.jpg) | ![A project article open in a frosted-glass panel above the island](https://raw.githubusercontent.com/that1potato/voxfolio/main/docs/screenshots/portfolio-article.jpg) |
 | A second island with its own dusk mood, plus a hover card | A project opened in the frosted-glass reading panel |
 
 ### What you start with
 
 Clone this repo and you get a demo island where every button is named after the feature it shows off:
 
-![The voxfolio demo island: title, image, counter, animated GIF and five labelled buttons](docs/screenshots/demo-island.jpg)
+![The voxfolio demo island: title, image, counter, animated GIF and five labelled buttons](https://raw.githubusercontent.com/that1potato/voxfolio/main/docs/screenshots/demo-island.jpg)
 
 - **ARTICLE PANEL** opens a panel section, a single Markdown (MDX) file (`content/article.mdx`). On a personal site, this is your "About me".
 - **LIST PANEL** opens a list section, a folder of MDX files grouped into cards (`content/list/`). On a personal site, these are your projects or posts.
@@ -38,7 +38,7 @@ Clone this repo and you get a demo island where every button is named after the 
 
 | | |
 | --- | --- |
-| ![The dusk demo island: slate ground, lantern pillars and an upright DUSK title](docs/screenshots/demo-dusk.jpg) | ![The map editor: block types, ground painter, 3D preview and element list](docs/screenshots/editor.jpg) |
+| ![The dusk demo island: slate ground, lantern pillars and an upright DUSK title](https://raw.githubusercontent.com/that1potato/voxfolio/main/docs/screenshots/demo-dusk.jpg) | ![The map editor: block types, ground painter, 3D preview and element list](https://raw.githubusercontent.com/that1potato/voxfolio/main/docs/screenshots/editor.jpg) |
 | The `dusk` island: an atmosphere preset, an upright title, lantern pillars built from blocks, and generated surroundings | The map editor at `/editor` |
 
 ## Make your own in 10 minutes (no terminal)
@@ -241,7 +241,7 @@ Buttons have a few more settings:
 
 **Block types**
 
-- **+ New** adds a block type (the editor asks for an id and a label).
+- **+ New** adds a block type. The editor asks for a name and makes the id from it (for example, `Deep Sea` becomes `deep-sea`).
 - Each type has a label and separate light and dark colors.
 - **Make Default** picks the block type that new terrains are filled with and that the editor selects when it opens.
 - **Delete** only works for a type that no terrain uses, that isn't the default, and that isn't the last one left.
@@ -421,8 +421,9 @@ voxfolio is a standard Next.js 15 app with no required environment variables or 
 app/
   page.tsx                   Home: loads terrains and MDX, renders the shell
   layout.tsx                 Fonts, metadata, the shared mosaic-glass SVG filter
-  globals.css                Scene, sky backdrop, theme-switcher and XR-button styles
+  globals.css                Scene, sky backdrop, theme-switcher, XR-button and glass-pill styles
   article.css                Reading-surface and hover-card styles
+  fonts/                     Self-hosted web fonts and their OFL licenses
   manifest.ts, icon.svg, apple-icon.tsx
   editor/                    /editor (404 in production unless enabled)
   api/editor/                Dev-only write routes: save map, delete terrain, surroundings, uploads
@@ -430,7 +431,7 @@ app/
 components/
   map/                       The 3D scene (VoxelMap and friends), XR layer, look-and-feel configs
   editor/                    Map editor UI
-  menu/                      Home shell, reading overlay, theme switcher, XR entry button
+  menu/                      Home shell, reading overlay, theme switcher, XR entry button, editor and credit links
   article/                   Reading-surface building blocks
   mdx/                       MDX renderer and <Figure>/<YouTube>/<Video>
 content/                     Your MDX (demo content included)
