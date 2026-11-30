@@ -173,85 +173,17 @@ The demo content is safe to delete or replace: `content/article.mdx`, `content/l
 
 ### 3. The island: `/editor`
 
-Run `npm run dev` and open http://localhost:3000/editor.
+Run `npm run dev` and open http://localhost:3000/editor, or click **Open editor** on the site. Paint the ground, build upward in 3D, place titles, captions, buttons, images and counters, and choose what each button does. Edits stay in your browser until you click **Save Changes** (Ctrl/Cmd+S), which writes the JSON files in `data/`.
 
-Edits stay in your browser until you click **Save Changes** (or press Ctrl/Cmd+S).
-
-- Saving writes `data/block-types.json` and the current terrain's `data/terrains/<id>.json`. A new terrain is also added to `data/terrains/index.json`.
-- Reloading the page throws away unsaved edits.
-- If you switch away from a terrain with unsaved edits, the editor asks whether to save, discard or cancel.
-- **Revert Changes** goes back to the last save.
-
-**Top toolbar**
-
-- Terrain picker, **+ New** and **Delete**. The root terrain can't be deleted.
-- **Atmosphere** sets the preset for the current terrain (see [Atmospheres](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#atmospheres)).
-- **Test: OFF/ON** controls what a click does:
-  - When OFF, clicking an element selects it for editing.
-  - When ON, buttons act the way they do on the live site: terrain switches and links work. Content-section buttons do nothing here, because the reading overlay only exists on the home page.
-- **Gen Surroundings** generates surroundings for the current terrain (see [Generated surroundings](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#generated-surroundings)).
-- **Export Current** and **Import Current** move one terrain's JSON in and out of the editor, for example to or from other tools. An imported file must have the same `id` as the current terrain.
-- **Export Block Types** (bottom of the Block Types panel) downloads `block-types.json` with every block type, including unsaved changes. A terrain that uses a block type missing from `data/block-types.json` fails to build, so upload both files together.
-
-**Ground painter**
-
-- It shows the `y = 0` layer as a flat grid, with north at the top.
-- **Paint** and **Erase** work by dragging with the selected block type. **Fill** and **Clear** apply to the whole layer.
-- The grid resizes to fit what you paint, plus a 3-cell margin.
-
-**3D viewport**
-
-- **Build: On**, then **Add** or **Delete**. Left-click a block face to place a block of the selected type, or to remove that block. Blocks on layers `y >= 0` can be edited.
-  - Elements are hidden while you build, unless you turn on **Elements**.
-- **Surroundings** shows or hides the water and generated surroundings. It's off by default in the editor.
-- **Preview light / dark** switches the preview between palettes without changing the site's default.
-- Right-drag to orbit, middle-drag to pan, and scroll to zoom. **Reset View** returns to the live site's framing.
-
-**Elements**
-
-- **+ Title**, **+ Caption**, **+ Button**, **+ Image** and **+ Counter** add an element at the island's center.
-- Selecting an element lets you edit:
-  - its text (press Enter for a new line)
-  - position, scale and rotation
-  - orientation: `ground` lies flat and `upright` stands up
-  - light and dark colors (**Use defaults** removes your overrides)
-- Titles, captions and buttons can also carry an attached image.
-- Voxel text supports A–Z, a–z, 0–9, spaces and `. , - / ! ?`. Any other character shows as a space.
-
-**Buttons**
-
-A button's action is one of the following, or none:
-
-- **Target terrain**: switch to another terrain in place.
-- **Content section**: open a section's overlay. Set **Content item slug** as well to open one list item directly.
-- **Hyperlink**: an `https:` link (opens in a new tab) or a `mailto:` link.
-
-Buttons have a few more settings:
-
-- **Hover card → item** shows a list item's card when you hover over the button. It's saved as `hoverCardItem: "<sectionId>/<itemSlug>"`, for example `"list/sample-item"`. Hover cards appear only on the live site, not in the editor preview or in XR.
-- **Content** can be a caption, an image, or both, with padding.
-- Width and depth set the button's size.
-
-**Images**
-
-- An image source can be a root-relative path or an `https:` URL.
-- During `npm run dev` you can upload PNG, JPEG, GIF, WebP, AVIF or SVG files up to 10 MiB. They're saved to `public/map-assets/`. SVGs are checked, not cleaned: an SVG is rejected if it contains scripts, event-handler attributes, DOCTYPE/ENTITY declarations, embedded content (foreignObject/iframe/object/embed) or external references.
-- GIFs play as animations.
-- Standalone images can stick to a block face with **Pick surface**.
-
-**Block types**
-
-- **+ New** adds a block type. The editor asks for a name and makes the id from it (for example, `Deep Sea` becomes `deep-sea`).
-- Each type has a label and separate light and dark colors.
-- **Make Default** picks the block type that new terrains are filled with and that the editor selects when it opens.
-- **Delete** only works for a type that no terrain uses, that isn't the default, and that isn't the last one left.
-
-For the terrain file format, see [Terrain files](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#terrain-files) in the reference.
+The [editor guide](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#the-editor) explains every control, and [Terrain files](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#terrain-files) covers the JSON format if you'd rather edit islands by hand.
 
 ## More docs
 
 The [reference](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md) covers the rest:
 
+- [The editor](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#the-editor): every toolbar button, the ground painter, 3D building, elements, buttons, images and block types
+- [Mixed reality](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#mixed-reality): testing on a computer or headset, the in-scene reading panel and its limits
+- [Project structure](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#project-structure): what lives where in the repo
 - [Terrain files](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#terrain-files): the JSON format, if you'd rather edit islands by hand
 - [Counter element](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#counter-element): digits, a fixed value, or a count loaded from an endpoint
 - [Atmospheres](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#atmospheres): per-island sky, water and surroundings palettes, and adding your own
@@ -261,32 +193,9 @@ The [reference](https://github.com/that1potato/voxfolio/blob/main/docs/reference
 
 ## Mixed reality
 
-- **Who sees it.** The "View in your space" button appears beside the theme switcher only when `navigator.xr` reports that immersive sessions are supported. Desktop visitors never see it. The XR code is kept out of the initial bundle: it loads in a separate async chunk after the page renders, and `<XR>` stays inert until a session starts.
-- **Which mode.** The button tries passthrough AR (`immersive-ar`, e.g. Meta Quest) first and falls back to VR (`immersive-vr`, e.g. Safari on Apple Vision Pro and other VR headsets).
-- **In a session:**
-  - The island shrinks onto a virtual table about 1.2 m across, placed in front of you.
-  - Drag the bar under the island to move it, and the knob to resize it (0.3× to 2.5×).
-  - Buttons respond to controller rays and hands.
-  - Content opens in a reading panel that floats above the island.
-  - AR hides the sky and fades the water out into your room. VR draws a gradient sky in the terrain's colors.
-- **Testing on your computer.** Install the Immersive Web Emulator browser extension. It adds `navigator.xr` to a desktop browser, so the button appears on `localhost`. @react-three/xr's built-in emulator is disabled on purpose: it bundles a second copy of Three.js.
-- **Testing on a headset.** WebXR needs HTTPS.
-  - `npm run dev:https` runs `next dev --experimental-https`, which creates a self-signed certificate in `certificates/` (gitignored).
-  - Open `https://<your computer's LAN IP>:3000` on the headset and accept the certificate warning.
-  - Or deploy the site and test the HTTPS URL.
-- **Previewing the reading panel.** During development, `/dev/xr-panel?section=<id>&slug=<slug>` shows the in-headset reading panel in a normal browser tab.
+On a WebXR headset, a **View in your space** button places the island on a virtual table: passthrough AR where the device supports it (Meta Quest), otherwise VR (for example Safari on Apple Vision Pro). Buttons respond to controller rays and hands, and content opens in a reading panel inside the scene. Desktop visitors never see the button, and the XR code stays out of the initial bundle.
 
-Limitations:
-
-- The XR reading panel draws text from prebuilt font atlases in `public/fonts/msdf/`. They cover printable ASCII plus a few accented letters and punctuation marks, so other scripts don't render in XR. To change the XR fonts or characters, see `public/fonts/msdf/README.md`.
-- The panel converts MDX with a simple line-by-line parser:
-  - `<Figure>` and Markdown images become images, and `<YouTube>` becomes a poster card.
-  - Fenced code blocks, `<Video>` and any other components are dropped.
-  - Headings smaller than `###` and blockquotes appear as plain text, `#` and `>` included.
-  - Nested lists are flattened.
-  - Only double-quoted attributes are read.
-- In XR, images hosted on other domains need CORS headers. Images in `public/` always load.
-- Hover cards don't appear in XR.
+To try it on your computer, install the Immersive Web Emulator browser extension. On a headset, WebXR needs HTTPS: run `npm run dev:https` or open your deployed site. [Mixed reality details](https://github.com/that1potato/voxfolio/blob/main/docs/reference.md#mixed-reality) covers testing, the reading panel and its limitations.
 
 ## The editor in production
 
@@ -303,44 +212,6 @@ voxfolio is a standard Next.js 15 app with no required environment variables or 
 - The production editor reads `data/` and `content/` on every request. Next.js bundles both with `/editor`, so it works on serverless hosts like Vercel.
 - Vercel Web Analytics is built in (`<Analytics />` in `app/layout.tsx`). It starts counting visits once you turn on Web Analytics in your Vercel project's Analytics tab. On other hosts, or if you don't want it, delete that line.
 - The small "made with voxfolio" link in the corner is on by default. Set `credit: false` in `site.config.ts` to hide it.
-
-## Project structure
-
-```
-app/
-  page.tsx                   Home: loads terrains and MDX, renders the shell
-  layout.tsx                 Fonts, metadata, the shared mosaic-glass SVG filter
-  globals.css                Scene, sky backdrop, theme-switcher, XR-button and glass-pill styles
-  article.css                Reading-surface and hover-card styles
-  fonts/                     Self-hosted web fonts and their OFL licenses
-  manifest.ts, icon.svg, apple-icon.tsx
-  editor/                    /editor (404 in production unless enabled)
-  api/editor/                Dev-only write routes: save map, delete terrain, surroundings, uploads
-  dev/xr-panel/              Dev-only preview of the XR reading panel
-components/
-  map/                       The 3D scene (VoxelMap and friends), XR layer, look-and-feel configs
-  editor/                    Map editor UI
-  menu/                      Home shell, reading overlay, theme switcher, XR entry button, editor and credit links
-  article/                   Reading-surface building blocks
-  mdx/                       MDX renderer and <Figure>/<YouTube>/<Video>
-content/                     Your MDX (demo content included)
-data/
-  block-types.json           Paintable block types and their colors
-  terrains/index.json        Terrain manifest (root terrain and order)
-  terrains/<id>.json         One terrain per file
-  generated-surroundings/    Output of Gen Surroundings, one file per terrain
-lib/                         Terrain types and validation, editor store, content loader, XR store, …
-public/
-  fonts/msdf/                Font atlases for the XR reading panel (see its README)
-  map-assets/                Images uploaded from the editor
-  samples/                   Demo images, GIF and button icons
-docs/                        reference.md, README screenshots, hero animation, social preview image
-scripts/generate-msdf-fonts.sh   Rebuilds the XR font atlases
-site.config.ts               Site name and description, sections, UI palette
-atmosphere.config.ts         Atmosphere presets
-theme.config.ts              Default theme (system, light or dark)
-article.config.ts            Reading-surface design tokens
-```
 
 ## Credits and licensing
 
