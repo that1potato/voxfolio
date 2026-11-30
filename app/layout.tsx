@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Fira_Code,
-  Fira_Sans,
-  Fraunces,
-  Inter,
-  Press_Start_2P,
-  VT323,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { ArticleMosaicFilter } from "@/components/article/ArticleMosaicFilter";
 import { site } from "@/site.config";
@@ -14,47 +7,64 @@ import { siteTheme } from "@/theme.config";
 import "./globals.css";
 import "./article.css";
 
-const pressStart = Press_Start_2P({
+// The six web fonts are self-hosted from ./fonts (Latin subsets, SIL OFL; see
+// ./fonts/README.md), so builds never download from Google Fonts. Next.js 15.5's
+// next/font/google crashes when Google returns a font URL without an extension.
+// Inter and Fira Code are variable files declared per weight, exactly as Google
+// declares them, so the browser picks the same weights as before.
+const pressStart = localFont({
+  src: "./fonts/press-start-2p-latin-400.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-press-start",
   display: "swap",
 });
 
-const vt323 = VT323({
+const vt323 = localFont({
+  src: "./fonts/vt323-latin-400.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-vt323",
   display: "swap",
 });
 
-const inter = Inter({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
+// (next/font options must be literals, so the per-weight lists are written out.)
+const inter = localFont({
+  src: [
+    { path: "./fonts/inter-latin-var.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter-latin-var.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/inter-latin-var.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-inter",
   display: "swap",
 });
 
-const firaSans = Fira_Sans({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
+const firaSans = localFont({
+  src: [
+    { path: "./fonts/fira-sans-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/fira-sans-latin-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/fira-sans-latin-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/fira-sans-latin-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-fira-sans",
   display: "swap",
 });
 
-const firaCode = Fira_Code({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
+const firaCode = localFont({
+  src: [
+    { path: "./fonts/fira-code-latin-var.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/fira-code-latin-var.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/fira-code-latin-var.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/fira-code-latin-var.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-fira-code",
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  weight: "variable",
-  subsets: ["latin"],
-  axes: ["opsz"],
+const fraunces = localFont({
+  src: "./fonts/fraunces-latin-var.woff2",
+  weight: "100 900",
   variable: "--font-fraunces",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const fontVariables = [

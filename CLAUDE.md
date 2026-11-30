@@ -251,7 +251,8 @@ The scene is tuned to stay cheap; keep it that way:
 - **MenuShell XR clear-section effect** (`if (inXR && !overlayOpen && active !== null) clearSection()`): in XR the DOM overlay is unmounted, so its `onExitComplete` never fires. Without the effect, closing the in-scene panel leaves every island button disabled.
 - **`<ArticleMosaicFilter />` is mounted exactly once in `app/layout.tsx`.** Its `#article-mosaic` SVG filter is referenced by the article glass (`article.config.ts` `backdropFilter`), `.theme-switcher` and `.xr-pill`. If it's missing, Chromium drops the whole `backdrop-filter` and the glass disappears; if it's mounted twice, the ids collide.
 - **Keep `import "./globals.css"` and `"./article.css"` in the root layout**: the overlay, hover cards and the editor preview all rely on `article.css`.
-- **All six `next/font` families are used**:
+- **Web fonts are self-hosted** in `app/fonts/` and loaded with `next/font/local` (Latin subsets; OFL licenses in `app/fonts/licenses/`). Don't switch back to `next/font/google`: on Next.js 15.5 it crashes the build when Google returns a font URL without an extension (fixed only in Next.js 16). Inter and Fira Code are variable files declared per weight, as Google declares them, so weight matching is unchanged; `next/font` options must stay literals.
+- **All six font families are used**:
   - Press Start 2P and VT323 feed `--font-block`, which the editor uses through Tailwind `font-block`.
   - Inter feeds `--font-body`.
   - Fira Sans, Fira Code and Fraunces are reached only through `article.config.ts` strings, so grep misses them.
