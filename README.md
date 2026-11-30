@@ -2,6 +2,8 @@
 
 Make your personal site a small 3D island that people can explore. You paint it in a visual editor, so no 3D modelling is needed.
 
+**[Live demo](https://voxfolio.vercel.app) · [Try the editor](https://voxfolio.vercel.app/editor)**
+
 Welcome to voxfolio~
 
 This is the framework behind [my personal portfolio](https://brian-pz.vercel.app), and I've decided to open-source it.
@@ -41,7 +43,7 @@ Clone this repo and you get a demo island where every button is named after the 
 
 ## Make your own in 10 minutes (no terminal)
 
-You need a GitHub account and a free Vercel account.
+You need a GitHub account and a free Vercel account. Want to try it first? Paint something in the [live demo editor](https://voxfolio.vercel.app/editor).
 
 1. Click **Deploy with Vercel**. Vercel copies voxfolio into a new repo on your GitHub and puts the demo online.
 
@@ -409,8 +411,8 @@ voxfolio is a standard Next.js 15 app with no required environment variables or 
 
 - Deploy it to Vercel (import the repository and keep the defaults), or to any Node host with `npm run build && npm start`.
 - The island and content are files. The server reads `data/` and `content/` when it renders pages, and nothing is written in production. To publish a change, edit locally with `npm run dev`, commit, and redeploy.
-- If you enable the production editor on a serverless host, check that `data/` is included in the deployment, because `/editor` reads it on every request.
-- Analytics are off by default. To count visits with Vercel Web Analytics, set `NEXT_PUBLIC_VERCEL_ANALYTICS=1` and turn on Web Analytics in your Vercel project's Analytics tab.
+- The production editor reads `data/` and `content/` on every request. Next.js bundles both with `/editor`, so it works on serverless hosts like Vercel.
+- Vercel Web Analytics is built in (`<Analytics />` in `app/layout.tsx`). It starts counting visits once you turn on Web Analytics in your Vercel project's Analytics tab. On other hosts, or if you don't want it, delete that line.
 - The small "made with voxfolio" link in the corner is on by default. Set `credit: false` in `site.config.ts` to hide it.
 
 ## Project structure

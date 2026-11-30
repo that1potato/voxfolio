@@ -16,7 +16,7 @@ voxfolio is an open-source template that turns a personal site's homepage into a
 Other root files tune look and feel:
 - `theme.config.ts`: `defaultPreference` (`"system"` | `"light"` | `"dark"`), what the in-page `ThemeSwitcher` starts on; `"system"` resolves via `lib/use-system-theme.ts` and follows OS changes live. The switcher's pick is session-only. `activeMode` is the resolved fallback: the SSR mode, the no-`matchMedia` mode, and the editor preview's starting mode.
 - `article.config.ts`: reading-surface tokens, turned into `--article-*` CSS variables for `app/article.css`.
-- `.env.local.example`: optional flags, all inlined at build time. `NEXT_PUBLIC_ENABLE_EDITOR=1` serves `/editor` in production, `NEXT_PUBLIC_VERCEL_ANALYTICS=1` mounts `@vercel/analytics` in `app/layout.tsx` (off by default), and `NEXT_PUBLIC_PERF=1` mounts the perf HUD.
+- `.env.local.example`: optional flags, all inlined at build time. `NEXT_PUBLIC_ENABLE_EDITOR=1` serves `/editor` in production, and `NEXT_PUBLIC_PERF=1` mounts the perf HUD. Vercel Web Analytics (`<Analytics />` from `@vercel/analytics/next` in `app/layout.tsx`) is always mounted; it collects data only once Web Analytics is enabled in the Vercel project.
 
 The map's own look is set in `components/map/voxel-backdrop.config.ts`, `water.config.ts` and `scene-lighting.config.ts`.
 
